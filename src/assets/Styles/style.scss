@@ -1,0 +1,337 @@
+@use "./variables.scss";
+@use "./mixins.scss" as *;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.dashboard {
+  @apply flex min-h-screen bg-[#ffffff];
+
+  .main_content {
+    @apply flex-1 flex flex-col shadow-2xl rounded-2xl bg-[#D7E3F0] mobile:m-0 web:m-3;
+
+    .TobBar_header {
+      @apply px-3 web:px-8 py-2;
+
+      .container {
+        @apply mx-auto flex flex-col gap-6 web:flex-row web:items-center;
+
+        .Essentials {
+          @apply flex-1 min-w-0 text-center web:text-left translate-y-[12px];
+
+          .Essentials_Title {
+            @apply text-xl font-semibold text-gray-800 pt-6;
+
+            span {
+              @apply font-normal;
+            }
+          }
+
+          .Essentials_Subtitle {
+            @apply text-[9px] text-[#2E98E9];
+          }
+        }
+
+        .Tabs_container {
+          @apply flex-1 min-w-0 flex flex-wrap items-center gap-4 justify-center;
+
+          .Tabs_icon {
+            @apply w-10 h-10 flex items-center justify-center rounded-3xl bg-white  cursor-pointer shrink-0 shadow-[0_1px_4px_rgba(0,0,0,0.25)];
+          }
+
+          .Tabs_content {
+            @apply flex items-center bg-white rounded-full shadow-[0_1px_4px_rgba(0,0,0,0.25)] p-1;
+          }
+        }
+
+        .Date_container {
+          @apply flex-1 min-w-0 flex flex-wrap items-center gap-2 justify-center web:justify-end mr-0 web:mr-[-30px] webLg:mr-0 ultra:mr-0;
+
+          .Date_content {
+            @apply px-5 py-1.5 bg-white rounded-full shadow-[0_1px_4px_rgba(0,0,0,0.25)] text-[12px] text-gray-700 font-medium shrink-0;
+          }
+
+          .Date_menu {
+            @apply w-10 h-10 flex items-center justify-center bg-[#2E98E9] text-white rounded-full shadow-sm cursor-pointer shrink-0;
+          }
+
+          .Icons_container {
+            @apply flex items-center gap-[10px] px-[13px] py-[9px] shadow-[0_1px_4px_rgba(0,0,0,0.25)]  bg-[#2E98E9] webLg:ml-[32px] ultra:rounded-b-2xl webLg:py-[12px] webLg:mr-[-39px] ultra:translate-y-[-11px];
+
+            .icon_box {
+              @apply w-9 h-9 flex items-center justify-center 
+            rounded-full 
+            bg-[#3aa0ec]
+            shadow-[0_6px_12px_rgba(0,0,0,0.25)]
+            cursor-pointer;
+            }
+
+            .icon_box i {
+              @apply text-white text-lg;
+            }
+          }
+
+          .Icons_TobBar {
+            @apply text-white text-xl cursor-pointer;
+          }
+        }
+      }
+    }
+  }
+  .SideBar {
+    @apply tablet:flex 
+         flex-col 
+         items-center 
+         w-20 lg:w-24 
+         h-screen 
+         bg-white;
+
+    .logo {
+      @apply mt-8;
+      @include responsive-css("width", 60px, 60px, 60px, 60px);
+      @include responsive-css("height", 60px, 60px, 60px, 60px);
+    }
+
+    .nav {
+      @apply flex flex-col items-center gap-8 flex-1 justify-center mt-72 tablet:mt-3;
+
+      .Sidbar_icons {
+        @apply w-10 h-10 
+             flex items-center justify-center
+             rounded-3xl 
+             text-black 
+             cursor-pointer
+             transition-all duration-300;
+
+        &:hover {
+          @apply bg-gray-100;
+        }
+
+        &.active {
+          @apply bg-[#2E98E9] text-white shadow-md;
+        }
+        i {
+          @apply text-2xl;
+        }
+      }
+    }
+  }
+
+  .Charts_container {
+    @apply grid grid-cols-12 gap-3 web:gap-6 pt-[8%];
+
+    .Chart_left {
+      @apply col-span-12 ultra:col-span-7;
+
+      .kPI_container {
+        @apply grid grid-cols-2 tablet:grid-cols-3 web:grid-cols-5 webLg:grid-cols-7 gap-4;
+
+        .Card_content {
+          @apply space-y-2;
+        }
+
+        .Card_title {
+          @apply text-[11px] text-gray-800 font-medium;
+        }
+
+        .Card_value_change {
+          @apply flex items-center justify-between pb-3;
+        }
+        .Card_value {
+          @apply text-[15px] font-semibold text-gray-800;
+        }
+
+        .Card_change {
+          @apply text-[9px] font-medium translate-y-5 mb-2;
+        }
+
+        .Card_note {
+          @apply text-[9px] text-gray-400;
+        }
+      }
+
+      .Revenue_container {
+        @apply grid grid-cols-12 gap-6 mt-3;
+
+        .Revenue_chart {
+          @apply col-span-12 web:col-span-8;
+
+          .Revenue_vs_Expenses {
+            @apply flex items-center gap-2 mb-4;
+
+            .Revenue_vs_Expenses_Title {
+              @apply text-sm font-semibold text-gray-700;
+            }
+          }
+        }
+
+        .Profitloss_Loss {
+          @apply flex justify-between items-center mb-3;
+
+          .Profitloss_container_Title {
+            @apply font-semibold text-sm;
+          }
+        }
+
+        .Profit_container {
+          @apply col-span-12 web:col-span-4 flex flex-col gap-6;
+        }
+      }
+    }
+
+    .Chart_right {
+      @apply col-span-12 ultra:col-span-5 bg-[#2e98e9] rounded-2xl p-4 flex flex-col gap-6 relative  shadow-[0_6px_14px_rgba(0,0,0,0.08)];
+    }
+  }
+  .based-card {
+    @apply bg-white rounded-2xl p-4 shadow-[0_6px_14px_rgba(0,0,0,0.08)];
+
+    .GoalCompletion_Title {
+      @apply font-semibold text-sm mb-4 text-blue-600;
+    }
+
+    .Rev {
+      @apply mb-4;
+
+      .Rev_Goals {
+        @apply flex justify-between text-xs mb-1;
+      }
+
+      .Rev_Progress {
+        @apply w-full h-3 bg-gray-200 rounded-full overflow-hidden;
+
+        .Rev_Bar {
+          @apply h-full bg-blue-600;
+        }
+      }
+    }
+
+    .Opex {
+      @apply flex justify-between text-xs mb-1;
+    }
+    .Opex_Progress {
+      @apply w-full h-3 bg-gray-200 rounded-full overflow-hidden;
+
+      .Opex_Bar {
+        @apply h-full bg-pink-500;
+      }
+    }
+  }
+
+  .Bottom_section {
+    @apply grid grid-cols-12 gap-6 mt-3 
+         bg-[#2E98E9] 
+         p-4 web:p-6 
+         rounded-3xl 
+         shadow-[0_6px_12px_rgba(0,0,0,0.25)];
+  }
+
+  .Cash_container {
+    @apply grid grid-cols-12 gap-4 mobile:gap-4 web:gap-6 mt-3 p-3 web:p-5 rounded-2xl web:rounded-3xl bg-[#2E98E9]  shadow-[0_6px_12px_rgba(0,0,0,0.25)];
+
+    .Cash_chart {
+      @apply col-span-12 web:col-span-8;
+    }
+
+    .Cash_side {
+      @apply col-span-12 web:col-span-4 flex flex-col gap-4 web:gap-6;
+
+      .CashBank_Title {
+        @apply text-sm font-semibold text-[#0984e2] mb-3;
+      }
+
+      .NetFlow_Title {
+        @apply text-sm font-semibold text-[#0984e2] mb-3;
+      }
+    }
+
+    .CashFlow_container {
+      @apply flex justify-between items-center mb-3 web:mb-4;
+
+      .CashFlow_Title {
+        @apply text-sm font-semibold text-gray-600;
+      }
+    }
+  }
+
+  .Forecast_header {
+    @apply mb-4;
+
+    .Forecast_title {
+      @apply text-sm font-semibold text-gray-700;
+    }
+
+    .Forecast_subtitle {
+      @apply text-xs text-gray-900 mt-1;
+    }
+  }
+
+  .Forecast_sliders {
+    @apply grid grid-cols-3 gap-4 mt-4;
+
+    .slider_item {
+      @apply flex flex-col gap-1;
+    }
+
+    .slider_item label {
+      @apply text-xs text-gray-600;
+    }
+
+    .slider_item input[type="range"] {
+      @apply w-full appearance-none cursor-pointer;
+    }
+
+    .slider_item input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      background: #2e98e9;
+      border-radius: 9999px;
+    }
+
+    .slider_item input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: white;
+      border: 2px solid #2e98e9;
+      cursor: pointer;
+      margin-top: -5px;
+    }
+  }
+
+  .Forecast_output {
+    @apply bg-[#1E7EC8] text-white rounded-xl p-4 mt-4;
+    .output_title {
+      @apply text-xs font-semibold mb-2;
+    }
+
+    .output_table {
+      @apply grid grid-cols-4 text-xs gap-y-1 text-gray-900;
+    }
+  }
+
+  .Forecast_note {
+    @apply flex flex-col items-center text-xs text-gray-500 mt-4;
+
+    p {
+      @apply text-gray-900;
+    }
+    .note_title {
+      @apply text-blue-500 font-semibold mb-1;
+    }
+  }
+
+  .Generate_btn_container {
+    @apply flex justify-center my-4;
+  }
+  .Generate_btn {
+    @apply absolute left-1/2 -translate-x-1/2 px-6 py-2
+  rounded-xl text-sm font-medium
+  text-blue-600
+  top-[51%] ultra:top-[56%]
+  bg-gradient-to-b from-[#F4F4F4] to-[#DCDCDC]
+  shadow-[inset_-5px_-3px_12px_rgba(0,0,0,0.2)];
+  }
+}

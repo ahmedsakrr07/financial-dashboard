@@ -1,0 +1,19 @@
+@use './variables.scss' as v;
+
+@mixin responsive-css($property, $mobile, $tablet, $web, $webLg) {
+  #{$property}: $mobile;
+
+  @media (min-width: 768px) {
+    #{$property}: $tablet;
+  }
+
+  @media (min-width: 1024px) {
+    #{$property}: $web;
+  }
+
+  @if $webLg {
+    @media (min-width: 1440px) {
+      #{$property}: $webLg;
+    }
+  }
+}
