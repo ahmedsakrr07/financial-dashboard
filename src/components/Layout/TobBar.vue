@@ -1,21 +1,18 @@
 <template>
   <header class="TobBar_header">
     <div class="container">
-      <!-- Essentials -->
-      <div class="Essentials " >
-        <h1 class="Essentials_Title "><span>the</span> Essentials.</h1>
+      <div class="Essentials">
+        <h1 class="Essentials_Title"><span>the</span> Essentials.</h1>
         <p class="Essentials_Subtitle">
           Here's how your business is performing today.
         </p>
       </div>
 
       <div class="Tabs_container">
-        <!-- tabs Icon -->
         <div class="Tabs_icon">
           <i class="pi pi-th-large text-[#2E98E9] text-lg"></i>
         </div>
 
-        <!-- Tabs -->
         <div class="Tabs_content">
           <button
             v-for="tab in tabs"
@@ -33,32 +30,30 @@
         </div>
       </div>
 
-      <!-- Date -->
       <div class="Date_container">
         <div class="Date_content">Sep 25</div>
 
-        <!-- Menu -->
         <div class="Date_menu">
           <i class="pi pi-bars text-lg"></i>
         </div>
 
-<div class="Icons_container">
-  <div class="icon_box">
-    <i class="pi pi-bell"></i>
-  </div>
+        <div class="Icons_container">
+          <div class="icon_box">
+            <i class="pi pi-bell"></i>
+          </div>
 
-  <div class="icon_box">
-    <i class="pi pi-sliders-h"></i>
-  </div>
+          <div class="icon_box">
+            <i class="pi pi-sliders-h"></i>
+          </div>
 
-  <div class="icon_box">
-    <i class="pi pi-database"></i>
-  </div>
+          <div class="icon_box">
+            <i class="pi pi-database"></i>
+          </div>
 
-  <div class="icon_box">
-    <i class="pi pi-chart-bar"></i>
-  </div>
-</div>
+          <div class="icon_box">
+            <i class="pi pi-chart-bar"></i>
+          </div>
+        </div>
       </div>
     </div>
   </header>
